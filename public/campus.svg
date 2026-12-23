@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 900" fill="none">
+<defs>
+<pattern id="panes" width="36" height="52" patternUnits="userSpaceOnUse">
+<rect width="21" height="32" y="10" fill="#248d82"/><path d="M0 20h21M10 10v22" stroke="#b5e1d4" stroke-width="2"/>
+</pattern>
+<pattern id="side" width="24" height="52" patternUnits="userSpaceOnUse"><path d="M4 10h12v32H4z" fill="#07675f"/></pattern>
+<g id="tree"><path d="M0 0v-101" stroke="#075c52" stroke-width="5"/><path d="M-37-90Q0-243 37-90C60-14-60-14-37-90" fill="#48aa91"/><path d="M0-15v-100m0 55-22-24m22 9 17-21" stroke="#08685a" stroke-width="3"/></g>
+</defs>
+<circle cx="475" cy="430" r="340" fill="#c3eadf"/>
+<circle cx="675" cy="222" r="70" fill="#ffe3a7"/>
+<g stroke="white" stroke-width="3" stroke-linecap="round"><path d="M129 289h167m-128 19h178m264 24h206m-149-15h91M94 482h115"/></g>
+<path fill="#91d1c4" d="M78 674V516h77v-66h118v175h370V381h97v62h86v231z"/>
+<path fill="#a9ded0" d="M178 673V358l213-54v369z"/><path d="M194 384l180-43v280H194z" fill="url(#panes)"/>
+<path fill="#fffef7" d="M316 700V223l235-54v531z"/><path fill="#65bba9" d="M551 169l84 63v468h-84z"/>
+<path fill="url(#side)" d="M564 246h55v306h-55z"/>
+<path fill="url(#panes)" d="M336 370h188v280H336z"/>
+<path d="M400 246h30v32h32v30h-32v32h-30v-32h-32v-30h32z" fill="#00796f"/>
+<path d="M119 695V536l267-25v184z" fill="#e6f6ef"/><path d="M139 550h235v114H139z" fill="url(#panes)"/>
+<path fill="#fafbf4" d="M386 700V495l298-26v231z"/><path fill="url(#panes)" d="M410 522h259v84H410z"/>
+<path d="M684 469l105 49v182H684z" fill="#72beae"/><path fill="url(#side)" d="M700 533h78v134h-78z"/>
+<path d="M455 693v-74h150v74" fill="#13796e"/><path d="M505 622v71m50-71v71" stroke="#dbf9ec" stroke-width="3"/>
+<path d="M385 626l31-26 224 2 39 24z" fill="#0b574e"/><path d="M403 626v69m256-69v69" stroke="#108778" stroke-width="6"/>
+<path d="M34 697h850" stroke="#469a89" stroke-width="4"/><path d="M171 714h232m154 0h250M290 732h235" stroke="#8bc9b8" stroke-width="3" stroke-linecap="round"/>
+<use href="#tree" x="110" y="696"/><use href="#tree" x="244" y="696"/><use href="#tree" x="792" y="696"/>
+<g fill="#0b796e"><path d="M45 695a45 45 0 0 1 90 0zm74 0a32 32 0 0 1 64 0zm592 0a40 40 0 0 1 80 0zm58 0a56 56 0 0 1 112 0z"/></g>
+<path d="M188 176q18-4 26 10 3-12 22-18m3 55q14-4 21 9 6-12 20-15" stroke="#176a61" stroke-width="3" stroke-linecap="round"/>
+</svg>
