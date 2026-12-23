@@ -28,15 +28,15 @@ The setup script installs PHP dependencies and creates `api/.env`, an applicatio
 
 On a seeded local installation, use the password `Hms-demo-2026` for any account below.
 
-| Role | Email |
-| --- | --- |
-| Administrator | admin@hms.test |
-| Receptionist | receptionist@hms.test |
-| Doctor | doctor1@hms.test |
-| Nurse | nurse@hms.test |
-| Pharmacist | pharmacist@hms.test |
-| Laboratory | labstaff@hms.test |
-| Cashier | cashier@hms.test |
+| Role          | Email                 |
+| ------------- | --------------------- |
+| Administrator | admin@hms.test        |
+| Receptionist  | receptionist@hms.test |
+| Doctor        | doctor1@hms.test      |
+| Nurse         | nurse@hms.test        |
+| Pharmacist    | pharmacist@hms.test   |
+| Laboratory    | labstaff@hms.test     |
+| Cashier       | cashier@hms.test      |
 
 Use synthetic records only. The demo credentials are public. Never expose a seeded database to the internet or store real patient information in it. This is a development project. A clinical deployment needs independent privacy and security review, a production PHP server, TLS, access and retention policies, backup recovery tests, and a protected database.
 
@@ -52,31 +52,39 @@ Use synthetic records only. The demo credentials are public. Never expose a seed
 
 ## Project layout
 
-| Location | Purpose |
-| --- | --- |
-| `app/`, `components/`, `lib/` | Next.js 16 App Router, React, TypeScript and Tailwind CSS 4 |
-| `public/` | HMS mark and hospital illustration |
-| `api/` | Laravel 13 JSON controllers, routes, Eloquent models, SQLite migrations, seeders and PHP tests |
-| `tests/` | Playwright browser checks |
-| `docs/` | [Design notes](docs/design.md) and screenshots |
+| Location                      | Purpose                                                                                        |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `app/`, `components/`, `lib/` | Next.js 16 App Router, React, TypeScript and Tailwind CSS 4                                    |
+| `public/`                     | HMS mark and hospital illustration                                                             |
+| `api/`                        | Laravel 13 JSON controllers, routes, Eloquent models, SQLite migrations, seeders and PHP tests |
+| `tests/`                      | TypeScript unit tests and Playwright browser checks                                            |
+| `docs/`                       | [Design notes](docs/design.md) and screenshots                                                 |
 
 ## Verify changes
 
-```sh
-pnpm test
-pnpm build
-pnpm start
-```
-
-The first command runs Laravel tests with in-memory SQLite followed by TypeScript checks. The last two build and serve the optimized web client alongside the local PHP server. Stop the development server before starting the optimized build.
-
-To run the browser suite, start the app with a disposable seeded database, then run the commands below in a second terminal. The tests write a synthetic patient and create, update and delete a booking.
+After setup, install Chromium once and run the complete check. Stop any running local HMS servers first so the build directory and ports are free.
 
 ```sh
 pnpm exec playwright install chromium
-pnpm test:e2e
+pnpm verify
 ```
 
-Set `CHROMIUM_PATH` to use an existing Chromium binary. Set `HMS_TEST_URL` to change the local test URL.
+`pnpm verify` checks formatting, runs the PHP and TypeScript tests, checks types, builds Next.js and runs the browser tests. It stops at the first failure. Fix the cause and run it again. Set `CHROMIUM_PATH` to use an existing Chromium binary.
+
+| Command             | Purpose                                                                           |
+| ------------------- | --------------------------------------------------------------------------------- |
+| `pnpm format`       | Apply Prettier and Laravel Pint                                                   |
+| `pnpm format:check` | Check formatting without writing changes                                          |
+| `pnpm test:unit`    | Run PHP and TypeScript unit tests                                                 |
+| `pnpm test`         | Run unit tests, Laravel feature tests with in-memory SQLite and TypeScript checks |
+| `pnpm build`        | Build the optimized web client                                                    |
+| `pnpm test:e2e`     | Test the most recent build in Chromium                                            |
+| `pnpm start`        | Serve the optimized client with the local PHP server                              |
+
+Playwright starts Next.js on port 3100 and Laravel on port 8100. It seeds a separate SQLite database for each run and removes it on exit. The browser tests cover staff permissions, mobile search and sign-out, patient registration, booking changes and the administrator's modules, forms and reports.
+
+If port 8100 is busy, set `HMS_API_ORIGIN` to an unused local address such as `http://127.0.0.1:8110` for both the build and browser tests. Rebuild with the default address before starting HMS normally.
+
+Only set `HMS_TEST_URL` when testing an existing disposable instance with sample data. This bypasses automatic server setup and database isolation. The tests write a patient and create, update and delete an appointment.
 
 The application uses the [MIT license](LICENSE). The project-local [Unslop skill](.agents/skills/unslop/SKILL.md) by Damir Sokolovsky retains its separate [CC BY 4.0 license](.agents/skills/unslop/LICENSE).

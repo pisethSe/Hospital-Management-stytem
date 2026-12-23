@@ -158,7 +158,7 @@ class WorkspaceTest extends TestCase
         $this->postJson('/attendances/clock-in')->assertOk();
         $this->postJson('/attendances/clock-in')->assertUnprocessable();
         $this->postJson('/attendances/clock-out')->assertOk();
-        $this->getJson('/attendances')->assertJsonPath('attendances.total',1);
+        $this->getJson('/attendances')->assertJsonPath('attendances.total', 1);
         $this->getJson('/attendances/create')->assertForbidden();
     }
 }

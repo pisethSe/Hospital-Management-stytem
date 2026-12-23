@@ -12,16 +12,16 @@ The [Fresha activity dashboard on Mobbin](https://mobbin.com/screens/731a44d7-94
 
 ## Interface decisions
 
-| Area | Change |
-| --- | --- |
-| Spacing | Shared page margins, compact navigation and aligned table rows |
-| Color | White surfaces, dark text and teal actions. Status badges include text and a dot |
-| Icons | Lucide line icons with consistent stroke and sizing |
-| Copy | Page names, dates and action verbs replace greetings and decorative labels |
-| Typography | Locally packaged DM Sans, Noto Sans Khmer and tabular numbers |
-| Layout | Four daily counts, a time series, the queue, and direct booking and registration actions |
-| Details | Search with Ctrl or Command plus K, visible focus outlines and inline validation |
-| Visuals | Original vector hospital illustration and a data-backed appointment chart with keyboard-accessible points |
-| Motion | Short color changes and reduced-motion support |
+| Area       | Change                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| Spacing    | Shared page margins, compact navigation and aligned table rows                                            |
+| Color      | White surfaces, dark text and teal actions. Status badges include text and a dot                          |
+| Icons      | Lucide line icons with consistent stroke and sizing                                                       |
+| Copy       | Page names, dates and action verbs replace greetings and decorative labels                                |
+| Typography | Locally packaged DM Sans, Noto Sans Khmer and tabular numbers                                             |
+| Layout     | Four daily counts, a time series, the queue, and direct booking and registration actions                  |
+| Details    | Search with Ctrl or Command plus K, visible focus outlines and inline validation                          |
+| Visuals    | Original vector hospital illustration and a data-backed appointment chart with keyboard-accessible points |
+| Motion     | Short color changes and reduced-motion support                                                            |
 
 The local Unslop skill by [Damir Sokolovsky](https://github.com/heydamir/unslop) guided the audit and review. The app serves its fonts, icons and artwork locally.
